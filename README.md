@@ -1,16 +1,34 @@
-For the interest of full understanding, this project has been completed with minimal AI input (debugging only). This project is not meant to be cutting edge.
-
 # Heterogeneous-Agent Solow Model
 
-A replication (and simplification) of "Emergent inequality and business cycles in a simple behavioral macroeonomic model" by Asano, Kolb, Heitzig and Farmer, 2021.
+What happens to an economy when households copy the saving rate of whichever neighbour consumes the most?
 
-## Method
-We take N heterogeneous agents, distinguished by their savings rate. Standard Solow model set up is used, with a fixed initial level of capital owned by each agent, a fixed depreciation rate, capital share of income etc. We initialise with agents with savings rate distributed evenly between 0 and 2*alpha, so the average rate is the golden rule level alpha (this helps prevent initial dramatic oscillations).
+This is a simplified Python replication of Asano, Kolb, Heitzig and Farmer (2021), "Emergent inequality and business cycles in a simple behavioral macroeconomic model".
 
-As in Asano et al, agents are modelled as myopic; each period, they interact with their neighbors with some fixed probability.  If they interact with their neighbors, they update their savings rate to that of their highest consumption neighbor.
+## Key results
 
-## Key Results
-I replicated the paper's core result
+![Total capital for short and long tau](figures/capital_by_tau.png)
 
-Short tau (regular interactions) leads to a stable poverty trap.  Fluctuations shrink with noise
-Long tau (irregular interactions) leads to sustained cycles (the unstable regime) around the golden rule level.  Even with noise removed, instability may continue for extended time period.
+- **Frequent copying (tau = 20):** .
+- **Infrequent copying (tau = 6000):** .
+
+**Why:** a household that saves less consumes more today, so frequent copying spreads low saving before its long-run cost appears. With infrequent copying, high savers have time to build up capital and out-consume the rest.
+
+## Model
+
+- N households supply equal labour and differ in their saving rates and capital.
+- Output is Cobb-Douglas, and wages and interest equal marginal products.
+- Each household updates at random times, on average once every tau periods. It copies its highest-consuming neighbour's saving rate, plus small noise.
+- Initial saving rates are drawn uniformly from 0 to 2*alpha, so they average the golden rule rate, alpha.
+
+**Simplifications:** [e.g. every household is connected to every other].
+
+## Run it
+
+    pip install -r requirements.txt
+    jupyter notebook Results.ipynb
+
+Parameters: N = 1000, alpha = 0.3, depreciation = 0.02, dt = 0.01, seed = 42.
+
+## Note on AI use
+
+I wrote the model myself to understand it fully, using AI only for debugging.
