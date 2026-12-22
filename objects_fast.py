@@ -39,7 +39,7 @@ class Economy:
         self.N = N
         self.Labour = Labour
         self.neighbors = neighbors
-        self.total_capital = N* capital_pc
+
         self.update_freq = update_freq
         self.alpha = alpha
         self.dep = dep
@@ -55,9 +55,10 @@ class Economy:
         
 
         # Set up numpy arrays for the households
-        self.household_save = self.seed.uniform(0,1,size=self.N)
+        self.household_save = self.seed.uniform(0,min(2*alpha, 1),size=self.N)
         self.household_capital = np.full(self.N, capital_pc)
         self.household_consumption = np.zeros(self.N)
+        self.total_capital = self.household_capital.sum()
 
 
 
@@ -89,7 +90,6 @@ class Economy:
         self.household_capital = self.household_capital + change_cap
         self.household_consumption = income - savings
 
-        change_total_cap = change_cap.sum()
 
         # Find who updates their savings
         test_figures = self.seed.random(self.N)
@@ -115,7 +115,7 @@ class Economy:
 
             self.household_save[rows] = raw_savings_2
 
-        self.total_capital += change_total_cap
+        self.total_capital = self.household_capital.sum()
 
         # update the history
         
